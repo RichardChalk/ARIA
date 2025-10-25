@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <title>Document</title>
+  </head>
+
+  <body>
+    <!-- aria-expanded berättar för hjälpmedel om området är öppet (true) eller stängt (false).
+    Vanligt i menyer och accordions -->
+    <button
+      id="toggleBtn"
+      aria-expanded="false"
+      aria-controls="info"
+      onclick="toggle()"
+    >
+      Visa info
+    </button>
+
+    <div id="info" hidden>Detta är mer information.</div>
+
+    <script>
+      // Funktionen toggle() växlar knappen och informationsrutan mellan öppet och stängt.
+      // Kort förklaring rad för rad:
+
+      // const btn = document.getElementById("toggleBtn"); — hämtar knappen.
+      // const infoBox = document.getElementById("info"); — hämtar det kontrollerade innehållet.
+      // const open = btn.getAttribute("aria-expanded") === "true"; — läser aria-expanded (sträng) och gör om till boolean (true om redan öppet).
+      // btn.setAttribute("aria-expanded", !open); — sätter aria-expanded till motsatt värde (boolean konverteras till "true"/"false" när det sparas).
+      // infoBox.hidden = open; — sätter hidden så att innehållet faktiskt visas eller döljs (om det var öppet sätts hidden=true för att dölja det).
+
+      // Obs: aria-expanded och aria-controls kommunicerar status till hjälpmedel;
+      // själva visningen styrs av 'hidden' i JavaScript.
+
+      function toggle() {
+        const btn = document.getElementById("toggleBtn");
+        const infoBox = document.getElementById("info");
+        const open = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", !open);
+        infoBox.hidden = open;
+      }
+    </script>
+  </body>
+</html>

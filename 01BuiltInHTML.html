@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <title>Document</title>
+  </head>
+
+  <body>
+    <!-- Inbyggda HTML-element (<details>, <dialog> & <dialog>) 
+        som redan har tillgänglighetsfunktioner inbyggda.
+        Med andra ord: de ersätter ofta behovet av ARIA.
+        Skillnaden:
+        HTML-element som <details>, <dialog>, <button>, <nav> har 
+        redan roller och tillstånd (som role="dialog" eller aria-expanded) automatiskt.
+        
+        ARIA används bara när HTML saknar stöd — 
+        tex. om du bygger en egen flikkomponent med <div> och behöver 
+        lägga till role="tab" och aria-selected="true". -->
+
+    <details>
+      <summary>Visa mer</summary>
+      <p>Här är extra information!</p>
+    </details>
+
+    <dialog open>
+      <p>Det här är en dialogruta.</p>
+    </dialog>
+
+    <button onclick="info.showModal()">Visa info</button>
+    <dialog id="info">
+      <p>Hej! Jag är ett modalt fönster.</p>
+      <button onclick="info.close()">Stäng</button>
+    </dialog>
+
+    <script src="/js/index.js"></script>
+  </body>
+</html>

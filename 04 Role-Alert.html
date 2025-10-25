@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <title>Document</title>
+  </head>
+
+  <!-- Tillgänglighet
+   role="alert" gör att skärmläsare automatiskt läser upp felmeddelandet när det visas
+   Formuläret är enkelt och tydligt strukturerat
+   Felmeddelandet dyker upp dynamiskt när något går fel -->
+
+  <body>
+    <!-- Ett formulär med ett e-postfält och en skicka-knapp
+     Ett dolt <p>-element som kommer visa felmeddelandet
+     role="alert" talar om för skärmläsare att detta är ett viktigt meddelande
+     'hidden' gör att elementet är dolt från början -->
+    <form onsubmit="showError(event)">
+      <input type="email" placeholder="E-post" />
+      <button>Skicka</button>
+      <p id="error" role="alert" hidden></p>
+    </form>
+
+    <script>
+      // 1. e.preventDefault() stoppar formuläret från att skickas (standard-beteendet)
+      // 2. Hämtar felmeddelande-elementet med ID "error"
+      // 3. Sätter texten till "Ogiltig e-postadress"
+      // 4. Tar bort hidden så att meddelandet visas
+      function showError(e) {
+        e.preventDefault();
+        const msg = document.getElementById("error");
+        msg.textContent = "Ogiltig e-postadress.";
+        msg.hidden = false;
+      }
+    </script>
+  </body>
+</html>
